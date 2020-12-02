@@ -10,4 +10,4 @@ BigQuery's [`INFORMATION_SCHEMA`](https://cloud.google.com/bigquery/docs/informa
 * Table metadata
 * View metadata
 
-For example, to get table metadata for the New York Times COVID-19 dataset, you can run `SELECT * FROM ``bigquery-public-data.covid19_nyt.INFORMATION_SCHEMA.TABLES``;`
+For example, to get table metadata for the New York Times COVID-19 dataset, you can run `SELECT * FROM \`bigquery-public-data.covid19_nyt.INFORMATION_SCHEMA.TABLES\`;`
