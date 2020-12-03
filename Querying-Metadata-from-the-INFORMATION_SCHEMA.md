@@ -1,13 +1,14 @@
 Note: During development, this is currently in the `temporary-sandbox-290223` project in a dataset called `metadata_catalog`. This will be rolled into the overall environment and will be deployed in production, but for the time being this is where the working copy is.
 
 ## I'm in a rush, just tell me how to get the metadata.
-
+### Regenerating the metadata.
 If the structure has changed (i.e. a table has been added, description has been changed, a label was added, etc.), be sure to run the following to re-create the metadata table:
 
 ```CALL `temporary-sandbox-290223.metadata_catalog.generateMetadataAll`("metadata_catalog");```
 
 That should take roughly a minute.
 
+### Querying the table.
 To query the table, run this:
 
 ```SELECT * FROM `temporary-sandbox-290223.metadata_catalog.metadata_all`;```
