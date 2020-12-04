@@ -14,3 +14,6 @@ There's a few files that are important to incorporate into this:
 
 ## The Raw Data
 
+When unpacked, the zip file yields the full file which is called `LLCP2019.ASC`. This is a fixed width file with no column headers.
+
+![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/1_raw_file.png?raw=true)
