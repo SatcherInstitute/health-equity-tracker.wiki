@@ -61,4 +61,14 @@ To run this, use the following command:
 
 `python3 fw_process.py ./test_data/brfss_format.csv ./test_data/LLCP2019.ASC ./test_data/LLCP2019.CSV` (or wherever the path is for your data files)
 
-This will output a CSV file which is formatted with the column names as the header row so it can easily be loaded.
+This will output a CSV file which is formatted with the column names as the header row so it can easily be loaded into the manual ingestion workflow of the HET.
+
+## The Codebook
+
+The data now successfully loads into BigQuery, but we encounter the next issue. The columns are still not human readable.
+
+![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/2_brfss_table.png?raw=true)
+
+This makes it so it's difficult to figure out what you want to query. The data for this is contained in the [codebook](https://www.cdc.gov/brfss/annual_data/2019/pdf/codebook19_llcp-v2-508.HTML), which provides its own challenges, mainly the fact that it's in a giant HTML page. Let's pick a column at random, `HLTHCVR1`, and walk through how to import that in.
+
+![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/3_hlthcvr1.png?raw=true)
