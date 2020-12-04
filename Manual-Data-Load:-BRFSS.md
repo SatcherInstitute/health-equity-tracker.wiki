@@ -53,7 +53,12 @@ SEQNO|36|10
 _PSU|36|10
 CTELENM1|63|1
 
-Just here we can see that columns `IDATE` and `IMONTH` have the same starting positions. Same with `SEQNO` and `_PSU`. This means we cannot simply iterate through the string sequentially using column lengths. We now need to iterate through the list of columns looking for each starting column position, which is what the script does (TODO: URL to Python script).
+Just here we can see that columns `IDATE` and `IMONTH` have the same starting positions. Same with `SEQNO` and `_PSU`. This means we cannot simply iterate through the string sequentially using column lengths. We now need to iterate through the list of columns looking for each starting column position, which is what the [script](https://github.com/slagathorr/bigquery-tools/blob/main/fixed-width-parser/fw_process.py) does (TODO: URL to Python script in main repo).
 
-## Parsing the File
+## Parsing and Loading the File
 
+To run this, use the following command:
+
+`python3 fw_process.py ./test_data/brfss_format.csv ./test_data/LLCP2019.ASC ./test_data/LLCP2019.CSV` (or wherever the path is for your data files)
+
+This will output a CSV file which is formatted with the column names as the header row so it can easily be loaded.
