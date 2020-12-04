@@ -1,5 +1,11 @@
 # BRFSS Data
 
+# I'm in a rush, just tell me where to query the data
+```
+SELECT * FROM `temporary-sandbox-290223.brfss.brfss_llcp2019_readable`
+```
+# Okay, I have more time, let's talk about what this is.
+
 This will be going over the manual parsing process of the [Behavioral Risk Factor Surveillance System (BRFSS) Data published by the CDC](https://www.cdc.gov/brfss/). This is a telephone survey conducted annually across all 50 states in the United States, and usually contains just under half a million survey results. The datasets are full tables which contain all the survey results. This will be covering how the 2019 data was loaded (data and related files [here](https://www.cdc.gov/brfss/annual_data/annual_2019.html)).
 
 # 2019 Data
