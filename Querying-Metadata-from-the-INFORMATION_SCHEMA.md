@@ -31,9 +31,13 @@ For example, to get table metadata for the New York Times COVID-19 dataset, you 
 
 ```SELECT * FROM `bigquery-public-data.covid19_nyt.INFORMATION_SCHEMA.TABLES`;``` 
 
+<img src="https://github.com/SatcherInstitute/wiki-images/blob/main/querying-data-from-the-information_schema/1_information_schema_tables.png?raw=true" width=1024>
+
 As another example, if you wanted to get the column information for the `mask_use_by_county` table in that dataset, you can run:
 
 ```SELECT * FROM `bigquery-public-data.covid19_nyt.INFORMATION_SCHEMA.COLUMNS` WHERE table_name = 'mask_use_by_county';```
+
+<img src="https://github.com/SatcherInstitute/wiki-images/blob/main/querying-data-from-the-information_schema/2_information_schema_columns.png?raw=true" width=1024>
 
 What we're able to do is join three of these views to get a holistic view of each table, its metadata, and the metadata of each column. The tables we are joining are:
 
@@ -49,6 +53,8 @@ The challenge here is that this only works within the context of an individual d
 What scripting allows us to do is use string functions to dynamically construct a SQL query and execute it. This means that if we have an array of `STRING` objects of dataset names, we can dynamically generate our metadata query with what's in the array. We can use the `INFORMATION_SCHEMA.SCHEMATA` view to generate this. This view is a project-level view which simply lists out all the datasets within that project. You can take a look at what that looks like by running the following:
 
 ```SELECT * FROM `INFORMATION_SCHEMA.SCHEMATA`;```
+
+<img src="https://github.com/SatcherInstitute/wiki-images/blob/main/querying-data-from-the-information_schema/3_information_schema_schemata.png?raw=true" width=1024>
 
 What's neat is we can just use this view to populate an array with the dataset names:
 
@@ -77,4 +83,8 @@ DO
 END
 ```
 
-And that's really what the `generateMetadataAll` stored procedure does. So when you call the function with ```CALL `temporary-sandbox-290223.metadata_catalog.generateMetadataAll`("metadata_catalog");``` it will replace the table `metadata_catalog.metadata_all` and populate it with the table/column metadata for all tables and datasets in its project. You can then query it, export it, or do as you wish with this!
+And that's really what the `generateMetadataAll` stored procedure does. So when you call the function with ```CALL `temporary-sandbox-290223.metadata_catalog.generateMetadataAll`("metadata_catalog");``` it will replace the table `metadata_catalog.metadata_all` and populate it with the table/column metadata for all tables and datasets in its project.
+
+<img src="https://github.com/SatcherInstitute/wiki-images/blob/main/querying-data-from-the-information_schema/4_call_procedure.png?raw=true" width=1024>
+
+You can then query it, export it, or do as you wish with this!
