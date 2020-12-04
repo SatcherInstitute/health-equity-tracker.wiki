@@ -90,9 +90,13 @@ What to Change:
 * In row 10 (or whichever is the row immediately in between the metadata and the values) be sure to insert a row and simply put `DATA` in it. The parsing script will be looking for this, so if it's missing it won't know where to start looking at the table rows.
 * Double check the values of the table that was pasted in. Sometimes the copying and pasting doesn't break the lines properly, so you might need to manually fix that.
 
-From here click `File -> Download -> Comma Separated Values (.csv)` to download this locally. Move this new CSV to where the Python script lives.
+From here click `File -> Download -> Comma Separated Values (.csv)` to download this locally. Download the [parsing/loading script](https://github.com/slagathorr/bigquery-tools/blob/main/brfss-codebook-parser/codebook-parser.py). Move this new CSV to where the Python script lives.
 
-Be sure to rename this to the column name. So in this instance, it will be renamed to `HLTHCVR1.csv`. What this script will do is parse through the CSV, create a table with the name of it as the column name, load the values, and also attach some of the description fields as labels on the BigQuery table itself.
+Be sure to rename this to the column name. So in this instance, it will be renamed to `HLTHCVR1.csv`. Run the script with the command:
+
+`python3 codebook-parser.py HLTHCVR1.csv`
+
+What this script will do is parse through the CSV, create a table with the name of it as the column name, load the values, and also attach some of the description fields as labels on the BigQuery table itself.
 
 ![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/6_script_output.png?raw=true)
 
