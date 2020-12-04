@@ -72,3 +72,36 @@ The data now successfully loads into BigQuery, but we encounter the next issue. 
 This makes it so it's difficult to figure out what you want to query. The data for this is contained in the [codebook](https://www.cdc.gov/brfss/annual_data/2019/pdf/codebook19_llcp-v2-508.HTML), which provides its own challenges, mainly the fact that it's in a giant HTML page. Let's pick a column at random, `HLTHCVR1`, and walk through how to import that in.
 
 ![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/3_hlthcvr1.png?raw=true)
+
+There might be a better way to automate this, but here are the manual steps to get a column's metadata which individually is a bit more manual work, but isn't overly complicated to convert per column.
+
+### Format in Google Sheets
+
+Highlight the whole table, and paste the values only (CTRL+SHIFT+V) into a new tab in Google Sheets. It'll initially look like this:
+
+![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/4_codebook_to_sheets.png?raw=true)
+
+Do some tweaking to the sheet so it looks like the folowing:
+
+![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/5_sheets_cleaned.png?raw=true)
+
+What to Change:
+* The metadata at the top of that table needs to be split into two columns (usually rows 1-9). You can get rid of the semicolon.
+* In row 10 (or whichever is the row immediately in between the metadata and the values) be sure to insert a row and simply put `DATA` in it. The parsing script will be looking for this, so if it's missing it won't know where to start looking at the table rows.
+* Double check the values of the table that was pasted in. Sometimes the copying and pasting doesn't break the lines properly, so you might need to manually fix that.
+
+From here click `File -> Download -> Comma Separated Values (.csv)` to download this locally. Move this new CSV to where the Python script lives.
+
+Be sure to rename this to the column name. So in this instance, it will be renamed to `HLTHCVR1.csv`. What this script will do is parse through the CSV, create a table with the name of it as the column name, load the values, and also attach some of the description fields as labels on the BigQuery table itself.
+
+![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/6_script_output.png?raw=true)
+
+The table details will show the description has been set, and that the labels are attached.
+
+![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/7_table_details.png?raw=true)
+
+You can also see that the values with the distribution is included as well.
+
+![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/8_table_values.png?raw=true)
+
+Once we edit the BigQuery view to include the `LEFT JOIN` for this new table (TODO: add details on view), it now appears as a new human readable column for direct viewing, while still maintaining the equivalent code for easier coding in SQL.
