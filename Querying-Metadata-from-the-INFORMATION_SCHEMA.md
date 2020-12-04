@@ -85,6 +85,6 @@ END
 
 And that's really what the `generateMetadataAll` stored procedure does. So when you call the function with ```CALL `temporary-sandbox-290223.metadata_catalog.generateMetadataAll`("metadata_catalog");``` it will replace the table `metadata_catalog.metadata_all` and populate it with the table/column metadata for all tables and datasets in its project.
 
-<img src="https://github.com/SatcherInstitute/wiki-images/blob/main/querying-data-from-the-information_schema/4_call_procedure.png?raw=true" width=1024>
+<img src="https://github.com/SatcherInstitute/wiki-images/blob/main/querying-data-from-the-information_schema/4_procedure_call.png?raw=true" width=1024>
 
 You can then query it, export it, or do as you wish with this!
