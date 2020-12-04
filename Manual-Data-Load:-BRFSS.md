@@ -16,4 +16,44 @@ There's a few files that are important to incorporate into this:
 
 When unpacked, the zip file yields the full file which is called `LLCP2019.ASC`. This is a fixed width file with no column headers.
 
-![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/1_raw_file.png?raw=true)
+![](https://github.com/SatcherInstitute/wiki-images/blob/main/manual_data_load_brfss/1_raw_llcp_file.png?raw=true)
+
+The first obvious challenge is that there's no column headers, which makes parsing this out a little difficult, and there's no easy to use CSV containing the column header and character positions. For this, we turn to the [variable layout site](https://www.cdc.gov/brfss/annual_data/2019/llcp_varlayout_19_onecolumn.html).
+
+## The File Layout
+
+In order to do any kind of processing on this, we will inevitably need the layout of the data in some sort of file. The information is stored on the [variable layout site](https://www.cdc.gov/brfss/annual_data/2019/llcp_varlayout_19_onecolumn.html) and lists out the names of the columns, their starting points, and field lengths. There wasn't really a magic way to get this into a CSV file, except to just fire up your favorite text editor, copy the contents of that table, pasting, and editing it so it's a CSV. For this particular file we've gone ahead and done that and you can use it here (TODO: URL).
+
+Initially, we tried to run through the list of columns and parse it sequentially, one column after another using the column lengths. For example, the following is common psudeocode to parse out fixed width sequential files from a string with a single row:
+
+```
+columns = ARRAY<col_name, col_length>
+fixed_width_row STRING
+columns_for_this_row ARRAY
+i = 0
+FOR x in columns
+DO
+  columns_for_this_row.append(substr(fixed_width_row, i, x.col_length))
+  i++
+END
+```
+
+ After doing that, we ended up with columns being overwritten and parsing scripts not working because it turns out that some of the columns are overlapping. For example, take a look at the first 10 columns in the layout file:
+
+**column_name**|**starting_col**|**col_length**
+|---|---|---|
+_STATE|1|2
+FMONTH|17|2
+IDATE|19|8
+IMONTH|19|2
+IDAY|21|2
+IYEAR|23|4
+DISPCODE|32|4
+SEQNO|36|10
+_PSU|36|10
+CTELENM1|63|1
+
+Just here we can see that columns `IDATE` and `IMONTH` have the same starting positions. Same with `SEQNO` and `_PSU`. This means we cannot simply iterate through the string sequentially using column lengths. We now need to iterate through the list of columns looking for each starting column position, which is what the script does (TODO: URL to Python script).
+
+## Parsing the File
+
