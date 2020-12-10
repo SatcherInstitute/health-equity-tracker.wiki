@@ -87,4 +87,4 @@ And that's really what the `generateMetadataAll` stored procedure does. So when 
 
 ![](https://github.com/SatcherInstitute/wiki-images/blob/main/querying-data-from-the-information_schema/4_procedure_call.png?raw=true)
 
-You can then query it, export it, or do as you wish with this!
+You can then query it, export it, or do as you wish with this! If you want to see the inner code for that particular script, you can look at it (here)[https://console.cloud.google.com/bigquery?project=temporary-sandbox-290223&p=temporary-sandbox-290223&d=metadata_catalog&r=generateMetadataAll&page=routine].
