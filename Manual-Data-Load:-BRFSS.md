@@ -33,9 +33,10 @@ In order to do any kind of processing on this, we will inevitably need the layou
 NOTE: In order to easily get the table as csv you can run the following python:
 ```python
 import pandas as pd
-df = pd.read_html(r'https://www.cdc.gov/brfss/annual_data/2019/llcp_varlayout_19_onecolumn.html')
-
-df[0].to_csv("brfss_format.csv")
+df = pd.read_html(r'https://www.cdc.gov/brfss/annual_data/2019/llcp_varlayout_19_onecolumn.html')[0]
+df = df[['Variable Name', 'Starting Column', 'Field Length']]
+df.columns = ['column_name', 'starting_col', 'col_length']
+df.to_csv("brfss_format.csv", index=False)
 ```
 
 Initially, we tried to run through the list of columns and parse it sequentially, one column after another using the column lengths. For example, the following is common psudeocode to parse out fixed width sequential files from a string with a single row:
