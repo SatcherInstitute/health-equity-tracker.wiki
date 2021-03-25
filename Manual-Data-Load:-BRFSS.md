@@ -28,7 +28,15 @@ The first obvious challenge is that there's no column headers, which makes parsi
 
 ## The File Layout
 
-In order to do any kind of processing on this, we will inevitably need the layout of the data in some sort of file. The information is stored on the [variable layout site](https://www.cdc.gov/brfss/annual_data/2019/llcp_varlayout_19_onecolumn.html) and lists out the names of the columns, their starting points, and field lengths. There wasn't really a magic way to get this into a CSV file, except to just fire up your favorite text editor, copy the contents of that table, pasting, and editing it so it's a CSV. For this particular file we've gone ahead and done that and you can use it here (TODO: URL).
+In order to do any kind of processing on this, we will inevitably need the layout of the data in some sort of file. The information is stored on the [variable layout site](https://www.cdc.gov/brfss/annual_data/2019/llcp_varlayout_19_onecolumn.html) and lists out the names of the columns, their starting points, and field lengths.
+
+NOTE: In order to easily get the table as csv you can run the following python:
+```python
+import pandas as pd
+df = pd.read_html(r'https://www.cdc.gov/brfss/annual_data/2019/llcp_varlayout_19_onecolumn.html')
+
+df[0].to_csv("brfss_format.csv")
+```
 
 Initially, we tried to run through the list of columns and parse it sequentially, one column after another using the column lengths. For example, the following is common psudeocode to parse out fixed width sequential files from a string with a single row:
 
