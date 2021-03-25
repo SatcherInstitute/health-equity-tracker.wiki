@@ -28,7 +28,7 @@ The first obvious challenge is that there's no column headers, which makes parsi
 
 ## The File Layout
 
-In order to do any kind of processing on this, we will inevitably need the layout of the data in some sort of file. The information is stored on the [variable layout site](https://www.cdc.gov/brfss/annual_data/2019/llcp_varlayout_19_onecolumn.html) and lists out the names of the columns, their starting points, and field lengths.
+In order to do any kind of processing on this, we will inevitably need the layout of the data in some sort of file. The information is stored on the [variable layout site](https://www.cdc.gov/brfss/annual_data/2019/llcp_varlayout_19_onecolumn.html) and lists out the names of the columns, their starting points, and field lengths. Here is the [csv](https://github.com/slagathorr/bigquery-tools/blob/70e6b7e5f783210e20f89a349c7f2cd87b7890c0/fixed-width-parser/test_data/brfss_format.csv)
 
 NOTE: In order to easily get the table as csv you can run the following python:
 ```python
